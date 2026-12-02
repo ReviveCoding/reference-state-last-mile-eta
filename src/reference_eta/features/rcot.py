@@ -238,6 +238,7 @@ class ReferenceOperationalTimeTransformer:
 
         output = frame.copy()
         results: list[dict[str, float | str]] = []
+        curve_statistics: dict[tuple[object, ...], tuple[float, float, float]] = {}
         for _, row in frame.iterrows():
             curve = None
             selected_key: tuple[object, ...] | None = None
@@ -253,12 +254,18 @@ class ReferenceOperationalTimeTransformer:
             progress = float(row["observed_progress"])
             expected = curve.expected_progress(elapsed)
             rcot = curve.elapsed_at_progress(progress)
-            support = curve.support_groups / (curve.support_groups + self.support_shrinkage)
-            dispersion_scaled = min(curve.dispersion_minutes / self.max_dispersion_minutes, 1.0)
-            progress_std = float(np.std(curve.progress))
+            if selected_key not in curve_statistics:
+                support = curve.support_groups / (curve.support_groups + self.support_shrinkage)
+                dispersion = min(curve.dispersion_minutes / self.max_dispersion_minutes, 1.0)
+                curve_statistics[selected_key] = (
+                    support,
+                    float(np.exp(-dispersion)),
+                    float(np.std(curve.progress)),
+                )
+            support, dispersion_factor, progress_std = curve_statistics[selected_key]
             ood_distance = float(abs(progress - expected) / max(0.10, progress_std + 0.05))
             ood_probability = float(1.0 - np.exp(-max(ood_distance - 1.0, 0.0)))
-            trust = float(support * np.exp(-dispersion_scaled) * (1.0 - ood_probability))
+            trust = float(support * dispersion_factor * (1.0 - ood_probability))
             results.append(
                 {
                     "rcot_minutes": max(rcot, 0.0),
