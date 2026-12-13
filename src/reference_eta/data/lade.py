@@ -143,7 +143,7 @@ def _density(coords: np.ndarray) -> float:
     if len(coords) < 2:
         return 0.0
     pairwise = _pairwise_haversine(coords)
-    pairwise[pairwise == 0.0] = np.nan
+    np.fill_diagonal(pairwise, np.inf)
     nearest = np.nanmin(pairwise, axis=1)
     return float(1.0 / (np.nanmean(nearest) + 0.1))
 
@@ -163,7 +163,16 @@ def _nearest_neighbor_path_distance_km(current: np.ndarray, coords: np.ndarray) 
     position = current.astype(float)
     total = 0.0
     while remaining:
-        selected = min(remaining, key=lambda index: _haversine_km(position, coords[index]))
+        # The caller may have sorted tasks by future completion time.
+        # Ties depend only on coordinates, and co-located stops are equivalent.
+        selected = min(
+            remaining,
+            key=lambda index: (
+                _haversine_km(position, coords[index]),
+                coords[index, 0],
+                coords[index, 1],
+            ),
+        )
         total += _haversine_km(position, coords[selected])
         position = coords[selected]
         remaining.remove(selected)

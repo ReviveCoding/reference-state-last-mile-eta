@@ -14,6 +14,10 @@ Public-data adapters are included for LaDe delivery events and the Amazon Last M
 Challenge. The repository does not redistribute either dataset and never represents generated
 adapter samples as real-world results.
 
+LaDe evaluation note: re-create snapshots and rerun development and confirmation
+before citing historical ETA or progress results. Equal-distance choices now use
+coordinates only, and distinct deliveries at the same address count as neighbors.
+
 ## Core scientific question
 
 Elapsed clock time is not a consistent measure of progress across routes with different workload,

@@ -41,7 +41,7 @@ def _route_density(coords: np.ndarray) -> float:
         return 0.0
     diffs = coords[:, None, :] - coords[None, :, :]
     distances = np.linalg.norm(diffs, axis=2)
-    distances[distances == 0.0] = np.nan
+    np.fill_diagonal(distances, np.inf)
     nearest = np.nanmin(distances, axis=1)
     return float(1.0 / (np.nanmean(nearest) + 0.2))
 
