@@ -323,5 +323,5 @@ labels. The bundled sample is synthetic but structurally representative.
 - Actual delay prevention or production impact.
 - Tag-triggered artifact attestation.
 
-See `THIRD_PARTY_DATA.md`, `docs/data_claim_boundary.md`, `IMPLEMENTATION_STATUS.md`, and
-`FINAL_VALIDATION_REPORT.md`.
+See the [data sources](THIRD_PARTY_DATA.md), [claim boundaries](docs/data_claim_boundary.md),
+[known limitations](docs/known_limitations.md) and [release qualification](docs/release_qualification.md).
