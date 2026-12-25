@@ -1,0 +1,187 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Remaining route time from delivery events},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize reference-state-last-mile-eta}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Remaining route time from delivery events}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Remaining route time from delivery events\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+The V2 study asks whether recent delivery events help predict the minutes remaining in a courier's workday. The matched comparison holds LightGBM and median-residual calibration fixed and changes the information used to represent the route.
+
+\sub{Main finding}
+
+A courier-day can contribute several snapshots. Drawing days with replacement changes the mixture of long and short trajectories, so even a well-implemented bootstrap can have a different mean from the original snapshot estimate.
+
+\sub{From workdays to snapshots}
+
+The final LaDe cohort contains 1,716 courier-days and 39,941 normalized rows. Earlier pilot, confirmation and development courier-days were excluded. The held-out comparison uses 2,921 snapshots. A snapshot can include elapsed time, completed delivery gaps and the ages of tasks visible at the query time. A later task cannot be counted as known work.
+
+Snapshots from one courier-day share a trajectory. Resample whole courier-day groups together for the two models. Within each draw, concatenate the errors of the sampled groups before taking each mean. A longer group therefore contributes more snapshots.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+Route representations V1 and V2 & Absolute error in remaining minutes & Held-out days \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/tree/a7941ff7653ce9387952a8eb308b20ef2c3df2c7}{\texttt{a7941ff7653c}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Two estimates of the change}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.55597\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.22202\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.22202\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Error in minutes & \bfseries\color{Teal} V1 & \bfseries\color{Teal} V2 \\
+\midrule
+Validation MAE & 84.50 & 80.64 \\
+Final MAE & 75.43 & 73.98 \\
+Final median absolute error & 41.83 & 40.13 \\
+Final tail MAE & 244.14 & 240.83 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+Subtracting the final MAEs gives \ensuremath{-}1.45 minutes, a 1.92\% reduction. The bootstrap function returns the mean of the resampled differences in its point-estimate field. That quantity is \ensuremath{-}1.526 minutes in the evidence record. The two figures differ because the second averages resampled cohorts. Its percentile interval [\ensuremath{-}3.375, 0.343] crosses zero.
+
+\sub{Numerical check}
+
+\mathline{73.98-75.43=-1.45,\qquad -1.526-(-1.45)=-0.076}
+
+The direct and bootstrap summaries differ by about 4.56 seconds. Reporting seconds makes the scale of this discrepancy clear. It does not resolve uncertainty about whether the gain persists across new courier-days.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{Why a courier-day bootstrap can shift the center}
+
+For courier-day $g$ define $n_g$ snapshots and $d_g$ the mean paired absolute-error difference, V2 minus V1. Let $M_g$ count copies of the day in a resample. Both models use the same multiplicity. Days with no eligible snapshot cannot contribute to this ratio.
+
+\sub{Proposition}
+
+The snapshot-weighted difference differs from the equal-day difference by the covariance of group size and daily change divided by mean size.
+
+\mathline{D=\frac{\sum_g n_gd_g}{\sum_g n_g}=\bar d+\frac{\operatorname{Cov}_G(n,d)}{\bar n}.}
+
+\textbf{Derivation.} Expand covariance with divisor $G$ as the mean product minus the product of means. Division by positive mean size gives the identity. In a bootstrap draw replace each $n_g$ in the ratio by $M_g n_g$. The numerator and denominator vary together. Taking their expected ratio need not recover the ratio of their expectations.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Copies of long day & \bfseries\color{Teal} Snapshots & \bfseries\color{Teal} Mean change, min \\
+\midrule
+0 & 2 & 2 \\
+1 & 5 & \ensuremath{-}1.2 \\
+2 & 8 & \ensuremath{-}2 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+In a two-day illustration one snapshot changes by +2 minutes and four on the other day average negative two. The original difference is negative 1.2. With two independent draws the three rows have probabilities 1/4, 1/2 and 1/4. Their expected difference is negative 0.6.
+
+\chaptertitle{04\quad VERIFICATION}{Dependence within a group}
+
+\kicker{Audit unit\quad courier-day}
+
+Assign each courier-day a stable key, then sort events by actual availability. Build both feature sets at identical cutoffs. Store the direct ratio, all resampled ratios and their mean as distinct fields. Counting a selected day just once after sampling would remove its multiplicity.
+
+\sub{Statistical considerations}
+
+When several observations share the same source, the independent sampling unit can be much larger than a row. For a paired comparison let $S_g$ be the sum of signed differences within group $g$ and $N_g$ the number of eligible rows. The row-weighted target and the equal-group target are
+
+\mathline{\widehat D_r=\frac{\sum_g S_g}{\sum_g N_g},\qquad \widehat D_g=\frac1G\sum_g\frac{S_g}{N_g}.}
+
+The first estimates a change for a typical row. The second gives each source equal influence regardless of its length. When a study specifies one target, the other is a sensitivity analysis. Equal-sized groups make the two estimates coincide.
+
+For a paired cluster bootstrap, sample group identifiers with replacement. Copy all observations of the selected group into both arms with the same multiplicity. Recompute the complete statistic within each draw, including any ratio or class average. A rowwise draw would detach measurements that share circumstances. With only a few independent groups, report individual differences and the result of omitting each group.
+
+\sub{Decision and replay}
+
+The rule required the upper bound to fall below zero. V1 remained the reference despite favorable mean and tail estimates. To verify the distinction, follow the confirmation runner through the grouped temporal split, compute the direct snapshot difference and compare it with the bootstrap output. The study measures forecast error. It contains no dispatch intervention from which to infer delays prevented.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{reference-state-last-mile-eta}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/blob/a7941ff7653ce9387952a8eb308b20ef2c3df2c7/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/blob/a7941ff7653ce9387952a8eb308b20ef2c3df2c7/docs/evidence/v2_final_confirmation.md}{docs/\allowbreak{}evidence/\allowbreak{}v2\_\allowbreak{}final\_\allowbreak{}confirmation.md}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/blob/a7941ff7653ce9387952a8eb308b20ef2c3df2c7/scripts/run_lade_v2_final_confirmation.py}{scripts/\allowbreak{}run\_\allowbreak{}lade\_\allowbreak{}v2\_\allowbreak{}final\_\allowbreak{}confirmation.py}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/blob/a7941ff7653ce9387952a8eb308b20ef2c3df2c7/src/reference_eta/evaluation/bootstrap.py}{src/\allowbreak{}reference\_\allowbreak{}eta/\allowbreak{}evaluation/\allowbreak{}bootstrap.py}}
+
+\entry{R5}{\href{https://github.com/ReviveCoding/reference-state-last-mile-eta/blob/a7941ff7653ce9387952a8eb308b20ef2c3df2c7/src/reference_eta/data/v2_snapshots.py}{src/\allowbreak{}reference\_\allowbreak{}eta/\allowbreak{}data/\allowbreak{}v2\_\allowbreak{}snapshots.py}}
+
+\endgroup
+
+\sub{Methods and data}
+
+Absolute error [M1] is evaluated at a snapshot. Resampling [M2] acts on whole courier-days. Temporal separation [M3] protects the final comparison from route information observed only after an earlier query.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://otexts.com/fpp3/accuracy.html}{R. J. Hyndman and G. Athanasopoulos (2021). Evaluating point forecast accuracy. Forecasting: Principles and Practice, 3rd ed., section 5.8.}}
+
+\entry{M2}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
+
+\entry{M3}{\href{https://otexts.com/fpp3/tscv.html}{R. J. Hyndman and G. Athanasopoulos (2021). Time series cross-validation. Forecasting: Principles and Practice, 3rd ed., section 5.10.}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/reference-state-last-mile-eta}{ReviveCoding / reference-state-last-mile-eta}\par}
+
+\end{document}
