@@ -325,3 +325,5 @@ labels. The bundled sample is synthetic but structurally representative.
 
 See the [data sources](THIRD_PARTY_DATA.md), [claim boundaries](docs/data_claim_boundary.md),
 [known limitations](docs/known_limitations.md) and [release qualification](docs/release_qualification.md).
+
+[Technical report](TECHNICAL_REPORT.md)
