@@ -329,3 +329,9 @@ See the [data sources](THIRD_PARTY_DATA.md), [claim boundaries](docs/data_claim_
 ## Technical report
 
 [PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
+
+## Pretrained weights and inference
+
+The LaDe confirmatory run retained the baseline without RCOT. Download its three LightGBM quantile models, feature order and conformal correction to estimate remaining route time.
+
+[Download the weights](https://github.com/ReviveCoding/reference-state-last-mile-eta/releases/tag/eta-weights-v1) · [Run inference and reproduce the checks](WEIGHTS.md) · [Inference code](infer_eta.py)
