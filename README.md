@@ -328,7 +328,7 @@ See the [data sources](THIRD_PARTY_DATA.md), [claim boundaries](docs/data_claim_
 
 ## Technical report
 
-[PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
+[PDF, 6 pages](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
 
 ## Pretrained weights and inference
 
